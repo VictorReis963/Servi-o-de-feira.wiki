@@ -2,6 +2,7 @@
 #  **1. O cenário**
 
 O caso de uso é: **Assinar Serviço de assinatura da Feira**.
+
 Envolve: Assinante → escolhe plano → escolhe frutas/legumes/verduras → sistema monta cesta → valida endereço → valida pagamento → gera assinatura.
 
 
@@ -95,6 +96,7 @@ EU vou mostrar cada relação com:
 ### **Assinante - realiza -> Assinatura**
 
  **Associação simples** (linha normal)
+
 Justificativa: Assinatura existe sem herança nem parte-todo do assinante.
 
 ---
@@ -102,6 +104,7 @@ Justificativa: Assinatura existe sem herança nem parte-todo do assinante.
 ### **Assinatura - usa -> Plano**
 
  **Associação simples**
+
 Justificativa: Plano não pertence à assinatura, apenas é referenciado.
 
 ---
@@ -109,6 +112,7 @@ Justificativa: Plano não pertence à assinatura, apenas é referenciado.
 ### **Assinatura - possui -> Cesta**
 
  **Composição** (losango preenchido)
+
 Justificativa: A cesta só existe *dentro da assinatura*. Sem assinatura, não faz sentido ter cesta.
 
 ---
@@ -116,6 +120,7 @@ Justificativa: A cesta só existe *dentro da assinatura*. Sem assinatura, não f
 ### **Cesta - contém -> ItemCesta**
 
  **Composição**
+
 Justificativa: Itens da cesta só existem enquanto a cesta existir.
 
 ---
@@ -123,6 +128,7 @@ Justificativa: Itens da cesta só existem enquanto a cesta existir.
 ### **ItemCesta - refere-se a -> Produto**
 
  **Associação simples**
+
 Justificativa: Produto existe independente do item da cesta.
 
 ---
@@ -130,6 +136,7 @@ Justificativa: Produto existe independente do item da cesta.
 ### **Assinatura - tem -> Endereço**
 
  **Composição**
+
 Justificativa: Endereço de entrega **pertence à assinatura** no contexto da compra daquela semana.
 
 ---
@@ -137,6 +144,7 @@ Justificativa: Endereço de entrega **pertence à assinatura** no contexto da co
 ### **Assinatura - gera -> Pagamento**
 
  **Composição**
+
 Justificativa: O Pagamento é a parte obrigatória do processo de assinatura.
 
 ---
@@ -144,6 +152,7 @@ Justificativa: O Pagamento é a parte obrigatória do processo de assinatura.
 ### **Pagamento  - utiliza -> Cartão**
 
  **Associação simples**
+
 Justificativa: Cartão não é criado pela assinatura (é só usado).
 
 ---
@@ -151,6 +160,7 @@ Justificativa: Cartão não é criado pela assinatura (é só usado).
 ### **Assinatura - possui -> Entrega**
 
  **Composição**
+
 Justificativa: A entrega é a parte integrante da execução da assinatura.
 
 ---
@@ -158,6 +168,7 @@ Justificativa: A entrega é a parte integrante da execução da assinatura.
 ### **Catálogo - lista -> Produto**
 
 **Agregação** (losango vazio)
+
 Justificativa: Produto existe independente, mas Catálogo agrupa.
 
 ---
@@ -165,8 +176,10 @@ Justificativa: Produto existe independente, mas Catálogo agrupa.
 ### **Plano - limita-> Produto**
 
 **Associação simples**
+
 Justificativa: Plano não “contém” produto; apenas impõe regras sobre ele.
 
+---
 
 # **6. Propriedades relevantes (com modificadores de acesso)**
 
