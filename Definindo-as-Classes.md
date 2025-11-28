@@ -207,24 +207,29 @@ Cada assinatura precisa de um consentimento para validar termos.
 **Composição**
 
 ---
-## **ConsentimentoItem —refere-se a-> ItemTermo**
+
+### **ConsentimentoItem —refere-se a-> ItemTermo**
 
 **Associação simples**
+
 ---
-## **Termo —baseado em→ Template**
+
+### **Termo —baseado em→ Template**
 
 **Composição**
+
 ---
 
-## **Template —contém-> ItemTermo**
+### **Template —contém-> ItemTermo**
 
 **Composição**
+
 ---
 
-## **Template —usa-> TemplateType**
+### **Template —usa-> TemplateType**
 
 **Associação simples**
----
+
 ---
 
 # **6. Propriedades relevantes (com modificadores de acesso)**
