@@ -199,7 +199,8 @@ Justificativa: Plano não “contém” produto; apenas impõe regras sobre ele.
 ### **Assinatura —exige -> Consentimento**
 
 **Associação simples**
-Cada assinatura precisa de um consentimento para validar termos.
+
+justificativa: Cada assinatura precisa de um consentimento para validar termos.
 ---
 
 ### **Consentimento —possui-> ConsentimentoItem**
