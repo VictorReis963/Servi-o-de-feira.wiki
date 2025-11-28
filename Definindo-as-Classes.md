@@ -5,6 +5,7 @@ O caso de uso é: **Assinar Serviço de assinatura da Feira**.
 
 Envolve: Assinante → escolhe plano → escolhe frutas/legumes/verduras → sistema monta cesta → valida endereço → valida pagamento → gera assinatura.
 
+**observação: Algumas classe são implícita como por exemplo os termos de serviço**
 
 
 #  **2. candidatos a classes**
@@ -80,6 +81,20 @@ Envolve: Assinante → escolhe plano → escolhe frutas/legumes/verduras → sis
 * **Assinatura**
 * **Entrega**
 * **Catálogo** (catálogo da semana)
+
+### **Classes implícitas** (que não são citadas na descrição do projeto)
+
+* **Termo** (documento atual que o usuário deve aceitar)
+
+* **Template** (estrutura do termo; versão)
+
+* **TemplateType** (tipo do termo)
+
+* **ItemTermo** (cada cláusula/elemento do termo)
+
+* **Consentimento** (assinante -> termo aprovado)
+
+* **ConsentimentoItem** (aceite individual de cada cláusula)
 
 
 
@@ -181,6 +196,37 @@ Justificativa: Plano não “contém” produto; apenas impõe regras sobre ele.
 
 ---
 
+### **Assinatura —exige -> Consentimento**
+
+**Associação simples**
+Cada assinatura precisa de um consentimento para validar termos.
+---
+
+### **Consentimento —possui-> ConsentimentoItem**
+
+**Composição**
+
+---
+## **ConsentimentoItem —refere-se a-> ItemTermo**
+
+**Associação simples**
+---
+## **Termo —baseado em→ Template**
+
+**Composição**
+---
+
+## **Template —contém-> ItemTermo**
+
+**Composição**
+---
+
+## **Template —usa-> TemplateType**
+
+**Associação simples**
+---
+---
+
 # **6. Propriedades relevantes (com modificadores de acesso)**
 
 ### **Assinante**
@@ -250,9 +296,38 @@ Justificativa: Plano não “contém” produto; apenas impõe regras sobre ele.
 * **private String semana**
 * **private List<Produto> listaDeProdutos**
 
+### **Template**
+* **preivate int id**
+* **private String status**
+* **private Date creationDateTime**
+* **public boolean isAtivo() **
+
+### **TemplateType**
+* **private String type**
+
+### **Item termo**
+private int id 
+private String status
+private date creationDateTime
+public boolean isAtivo():
+
+### ** Termo **
+private int id
+private date creationDateTime
+public termo gerarNovo(template : Template)
+
+### **Consentimento**
+private int id
+private date data 
+private String status
+Public void aceitar()
+Public boolean validar()
+
+### **ConsentimentoItem**
+private boolean aceite
+public void aceitar() : void
 
 
-============================================================================
 
 
 #  **7. Cardinalidades (quantidades)**
@@ -269,4 +344,10 @@ Explicação simples:
 * 1 Pagamento **usa** 1 Cartão
 * 1 Catálogo **contém** N Produtos
 * 1 Assinatura **gera** 1 Entrega
+* 1 Assinatura → 1 Consentimento
+* 1 Consentimento → 1..N ConsentimentoItem
+* 1 ConsentimentoItem → 1 ItemTermo
+* 1 Template → 1..N ItemTermo
+* 1 Termo → 1 Template
+* 1 Template → 1 TemplateType
 
