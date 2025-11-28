@@ -82,87 +82,165 @@ Envolve: Assinante → escolhe plano → escolhe frutas/legumes/verduras → sis
 
 
 
-#  **5. Associações (nomeadas com verbos)**
+# **5. Associações**
+
+EU vou mostrar cada relação com:
+
+* **tipo da seta** (associação, agregação, composição)
+* **verbo**
+* **justificativa curta**
+
+---
+
+### **Assinante - realiza -> Assinatura**
+
+ **Associação simples** (linha normal)
+Justificativa: Assinatura existe sem herança nem parte-todo do assinante.
+
+---
+
+### **Assinatura - usa -> Plano**
+
+ **Associação simples**
+Justificativa: Plano não pertence à assinatura, apenas é referenciado.
+
+---
+
+### **Assinatura - possui -> Cesta**
+
+ **Composição** (losango preenchido)
+Justificativa: A cesta só existe *dentro da assinatura*. Sem assinatura, não faz sentido ter cesta.
+
+---
+
+### **Cesta - contém -> ItemCesta**
+
+ **Composição**
+Justificativa: Itens da cesta só existem enquanto a cesta existir.
+
+---
+
+### **ItemCesta - refere-se a -> Produto**
+
+ **Associação simples**
+Justificativa: Produto existe independente do item da cesta.
+
+---
+
+### **Assinatura - tem -> Endereço**
+
+ **Composição**
+Justificativa: Endereço de entrega **pertence à assinatura** no contexto da compra daquela semana.
+
+---
+
+### **Assinatura - gera -> Pagamento**
+
+ **Composição**
+Justificativa: O Pagamento é a parte obrigatória do processo de assinatura.
+
+---
+
+### **Pagamento  - utiliza -> Cartão**
+
+ **Associação simples**
+Justificativa: Cartão não é criado pela assinatura (é só usado).
+
+---
+
+### **Assinatura - possui -> Entrega**
+
+ **Composição**
+Justificativa: A entrega é a parte integrante da execução da assinatura.
+
+---
+
+### **Catálogo - lista -> Produto**
+
+**Agregação** (losango vazio)
+Justificativa: Produto existe independente, mas Catálogo agrupa.
+
+---
+
+### **Plano - limita-> Produto**
+
+**Associação simples**
+Justificativa: Plano não “contém” produto; apenas impõe regras sobre ele.
 
 
-* Assinante **realiza** Assinatura
-* Assinatura **usa** Plano
-* Assinatura **possui** Cesta
-* Cesta **contém** ItemCesta
-* ItemCesta **refere-se a** Produto
-* Assinatura **tem** Endereço
-* Assinatura **gera** Pagamento
-* Pagamento **utiliza** Cartão
-* Assinatura **possui** Entrega
-* Catálogo **lista** Produto
-* Plano **limita** Produto (quantidades permitidas por categoria)
-
-#  **6. Propriedades relevantes (atributos por classe)**
+# **6. Propriedades relevantes (com modificadores de acesso)**
 
 ### **Assinante**
 
-* nome
-* celular
-* email
+* **private String nome**
+* **private String celular**
+* **private String email**
+
 
 ### **Plano**
 
-* id
-* nome
-* qtdFrutas
-* qtdLegumes
-* qtdVerduras
-* preçoSemanal
+* **private int id**
+* **private String nome**
+* **private int qtdFrutasPermitidas**
+* **private int qtdLegumesPermitidos**
+* **private int qtdVerdurasPermitidas**
+* **private double precoSemanal**
+
 
 ### **Produto**
 
-* id
-* nome
-* tipo (fruta/legume/verdura)
+* **private int id**
+* **private String nome**
+* **private String tipo** (fruta/legume/verdura)
 
 ### **ItemCesta**
 
-* quantidade
+* **private int quantidade**
 
 ### **Cesta**
 
-* semanaReferencia
-* status
+* **private String semanaReferencia**
+* **private String status**
 
 ### **Assinatura**
 
-* id
-* dataInicio
-* status
-* protocolo
+* **private int id**
+* **private String dataInicio**
+* **private String status**
+* **private String protocolo**
 
 ### **Endereço**
 
-* rua
-* número
-* cidade
-* cep
+* **private String rua**
+* **private String numero**
+* **private String cidade**
+* **private String cep**
 
 ### **Pagamento**
 
-* valor
-* status
+* **private double valor**
+* **private String status**
 
 ### **Cartão**
 
-* numero
-* validade
-* nomeTitular
+* **private String numero**
+* **private String validade**
+* **private String nomeTitular**
 
 ### **Entrega**
 
-* dataPrevista
-* janelaEntrega
+* **private String dataPrevista**
+* **private String janelaEntrega**
 
 ### **Catálogo**
 
-* semana
-* listaDeProdutos
+* **private String semana**
+* **private List<Produto> listaDeProdutos**
+
+
+
+============================================================================
+
 
 #  **7. Cardinalidades (quantidades)**
 
