@@ -37,7 +37,7 @@ Envolve: Assinante → escolhe plano → escolhe frutas/legumes/verduras → sis
 * Assinatura
 
 
-#  **3. Lista de classes candidatas **
+#  3. Lista de classes candidatas.
 
 * Assinante
 * Celular
