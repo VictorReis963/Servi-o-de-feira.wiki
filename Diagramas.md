@@ -5,3 +5,5 @@
 
 
 # Diagrama de sequencia
+
+![Caso1_Afiliacao_Corrigido](https://github.com/user-attachments/assets/cded235e-bbf2-488e-95ee-737a79de17e8)
