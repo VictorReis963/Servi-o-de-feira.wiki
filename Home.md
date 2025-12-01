@@ -1,1 +1,13 @@
-Welcome to the Servi-o-de-feira wiki!
+##link video:
+https://youtu.be/WEcoNxyu8Jc
+
+
+## descrição rápida 
+
+O projeto solicitado deve simular o fluxo completo de criação de uma assinatura de entrega de frutas, legumes e verduras, funcionando inteiramente por meio de leitura e gravação de arquivos CSV. A aplicação deve permitir que um usuário forneça seus dados, selecione um plano, monte uma cesta de produtos de acordo com as regras desse plano, informe informações de pagamento e finalize o cadastro. O sistema deve carregar planos e produtos a partir dos arquivos CSV, validar a cesta com base nos limites do plano, processar o pagamento por meio de um módulo interno que simula um gateway, registrar todas as entidades geradas durante o fluxo como assinatura, cliente, endereço, pagamento, cesta, itens, termo e consentimento, gravando tudo em arquivos separados. Além disso, deve gerar um termo baseado em um template e armazenar o consentimento do usuário. O processo inteiro deve seguir o fluxo descrito no diagrama de sequência, envolvendo controlador, serviço, DAOs e o armazenamento em CSV, culminando na geração de um protocolo entregue ao usuário.
+
+O projeto implementa um fluxo completo de criação de assinaturas seguindo uma arquitetura em camadas e utilizando classes bem definidas para separar responsabilidades. Ele combina o funcionamento do diagrama de classes com o comportamento mostrado no diagrama de sequencia, demonstrando como os objetos interagem em tempo de execução para realizar a tarefa principal: ler dados de um arquivo CSV, criar objetos de assinatura e armazenar essas informações de forma estruturada.
+
+A aplicação comeca na classe Main, que funciona como ponto de entrada. Ela instancia o controlador, aciona o processo de carregamento dos dados e organiza a execucao geral. Assim que a aplicacao inicia, o controlador chama o DataLoader, responsavel por abrir o arquivo CSV, ler cada linha, tratar os campos e transformar o conteudo textual em objetos reais do sistema. O DataLoader se comunica com o repositorio, que tem a função de guardar as assinaturas criadas e garantir que elas possam ser consultadas mais tarde. O modelo Assinatura representa cada assinatura individualmente, contendo os atributos necessarios para que o sistema a reconheca e manipule corretamente.
+
+O diagrama de sequencia representa visualmente esse fluxo. Ele mostra o usuario acionando a tela ou interface, que por sua vez chama o controlador. O controlador solicita que o DataLoader carregue os dados, que entao cria as assinaturas e repassa ao repositorio. No fim, o controlador devolve para a interface a confirmacao de que tudo foi processado. Essa dinamica deixa claro como cada parte do codigo chama outra, em qual ordem e com qual finalidade.
