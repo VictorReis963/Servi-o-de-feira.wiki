@@ -1,0 +1,12 @@
+https://www.oracle.com/java/technologies/compile.html
+https://www.devmedia.com.br/entendendo-os-comandos-java-e-javac/26394
+https://medium.com/javarevisited/back-to-the-basics-of-java-part-1-classpath-47cf3f834ff
+https://inappstory.com/blog/sdk-vs-jdk
+https://stackoverflow.com/questions/2277275/jdk-jre-jvm-java-sdk-what-do-they-all-mean-sometimes-you-can-develop-with-jre
+https://www.alura.com.br/artigos/poo-programacao-orientada-a-objetos
+https://balta.io/blog/orientacao-a-objetos
+https://www.youtube.com/watch?v=aBhVJM31nBM
+https://www.w3schools.com/java/java_syntax.asp
+https://www.visual-paradigm.com/guide/uml-unified-modeling-language/what-is-sequence-diagram/
+https://www.lucidchart.com/pages/uml-sequence-diagram
+https://plantuml.com/class-diagram
